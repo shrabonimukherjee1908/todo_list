@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Productivity Dashboard — Coffee Theme</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar warm-glass" id="sidebar">
+    <div class="brand">
+      <div class="logo">AP</div>
+      <div class="title">AI Productivity</div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-target="dashboard">Dashboard</button>
+      <button class="nav-btn" data-target="calendar">Calendar</button>
+      <button class="nav-btn" data-target="notes">Notes</button>
+      <button class="nav-btn" data-target="settings">Settings</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button id="themeToggle" class="pill">Toggle Theme</button>
+      <button id="loginBtn" class="pill hollow">Login</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="header warm-glass header-large">
+      <div class="header-left">
+        <h1 class="brand-title">AI Productivity Dashboard</h1>
+        <div id="clock" class="clock muted"></div>
+      </div>
+      <div class="header-right">
+        <input id="search" class="search" placeholder="Search tasks, notes..." />
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="grid">
+        <!-- To-Do -->
+        <article class="widget warm-glass" id="dashboard">
+          <div class="widget-head">
+            <h2>To-Do</h2>
+            <small class="muted">Click item to remove</small>
+          </div>
+          <div class="input-row">
+            <input id="todo-input" placeholder="Add a task..." />
+            <button id="todo-btn" class="accent">Add</button>
+          </div>
+          <ul id="todo-list" class="draggable-list"></ul>
+        </article>
+
+        <!-- Notes -->
+        <article class="widget warm-glass" id="notes">
+          <div class="widget-head">
+            <h2>Notes</h2>
+            <small class="muted">Autosaved locally</small>
+          </div>
+          <textarea id="notes-area" placeholder="Write something..."></textarea>
+        </article>
+
+        <!-- AI Assistant -->
+        <article class="widget warm-glass" id="ai">
+          <div class="widget-head"><h2>AI Assistant</h2><small class="muted">Mock & proxy options</small></div>
+          <textarea id="ai-input" placeholder="Ask or paste text..."></textarea>
+          <div class="ai-actions">
+            <button id="ai-btn" class="accent">Ask (Mock)</button>
+            <button id="ai-proxy-btn" class="pill hollow">Ask (Proxy)</button>
+          </div>
+          <div id="ai-output" class="ai-output muted"></div>
+        </article>
+
+        <!-- Weather -->
+        <article class="widget warm-glass" id="weather">
+          <div class="widget-head"><h2>Weather</h2></div>
+          <div id="weather-box" class="muted">OpenWeather key not set. Add key in js/weather.js</div>
+        </article>
+
+        <!-- Calendar -->
+        <article class="widget warm-glass" id="calendar">
+          <div class="widget-head">
+            <h2>Calendar</h2>
+            <div class="calendar-controls">
+              <button id="prevMonth" class="small-arrow">◀</button>
+              <div id="monthLabel" class="muted"></div>
+              <button id="nextMonth" class="small-arrow">▶</button>
+            </div>
+          </div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-card warm-glass">
+      <h3>Sign in</h3>
+      <input id="email" type="email" placeholder="email@example.com" />
+      <input id="password" type="password" placeholder="password" />
+      <div class="modal-actions">
+        <button id="doLogin" class="accent">Sign In</button>
+        <button id="closeLogin" class="pill hollow">Cancel</button>
+      </div>
+      <div class="muted small">This is frontend-only demo auth (no backend)</div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS (unchanged) -->
+  <script src="clock.js"></script>
+  <script src="sidebar.js"></script>
+  <script src="darkmode.js"></script>
+  <script src="drag.js"></script>
+  <script src="todo.js"></script>
+  <script src="notes.js"></script>
+  <script src="ai.js"></script>
+  <script src="weather.js"></script>
+  <script src="calendar.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
+
+
